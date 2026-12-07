@@ -64,8 +64,7 @@ export class SlugGeneratorToolDefinition {
 
   deserialize(serialized: string | unknown): DeserializeResult<ToolState> {
     try {
-      const parsed: unknown =
-        typeof serialized === 'string' ? JSON.parse(serialized) : serialized;
+      const parsed: unknown = typeof serialized === 'string' ? JSON.parse(serialized) : serialized;
       return slugGeneratorTool.deserialize(parsed);
     } catch {
       return {

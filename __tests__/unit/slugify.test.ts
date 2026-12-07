@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { slugify, transliterate, validateSlug, STOP_WORDS, generateSlugs } from '../../src/tool/slugify';
+import {
+  slugify,
+  transliterate,
+  validateSlug,
+  STOP_WORDS,
+  generateSlugs,
+} from '../../src/tool/slugify';
 import type { ToolState } from '../../src/tool/types';
 
 const base = {

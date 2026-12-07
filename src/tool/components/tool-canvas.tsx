@@ -12,7 +12,7 @@ interface ToolCanvasProps {
 
 export function ToolCanvas({ state, onChange, canvasRef }: ToolCanvasProps) {
   const output = generateSlugs(state);
-  const validation = validateSlug(state.batchMode ? output.split('\n')[0] ?? '' : output);
+  const validation = validateSlug(state.batchMode ? (output.split('\n')[0] ?? '') : output);
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -21,21 +21,23 @@ export function ToolCanvas({ state, onChange, canvasRef }: ToolCanvasProps) {
     [onChange, state]
   );
 
-  const handleCopy = useCallback(
-    async (text: string) => {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        // Clipboard unavailable (permissions / insecure context): ignore.
-      }
-    },
-    []
-  );
+  const handleCopy = useCallback(async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Clipboard unavailable (permissions / insecure context): ignore.
+    }
+  }, []);
 
   const previewLines = state.batchMode ? output.split('\n') : [output];
 
   return (
-    <div ref={canvasRef} className="slug-canvas" role="application" aria-label="Slug generator canvas">
+    <div
+      ref={canvasRef}
+      className="slug-canvas"
+      role="application"
+      aria-label="Slug generator canvas"
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
         <div className="flex flex-col gap-2">
           <label

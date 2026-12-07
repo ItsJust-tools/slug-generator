@@ -19,7 +19,6 @@ export const STOP_WORDS: ReadonlySet<string> = new Set([
   'with',
 ]);
 
-
 /** Normalize Unicode to ASCII: é -> e, and combined diacritics removed. */
 function stripDiacritics(text: string): string {
   // NFD splits accented chars into base + combining mark; marks are then dropped.
@@ -115,7 +114,10 @@ export function slugify(
 
   // Collapse repeated separators that may have survived punctuation stripping.
   slug = slug.replace(new RegExp(`${escapeRegExp(separator)}{2,}`, 'g'), separator);
-  slug = slug.replace(new RegExp(`^${escapeRegExp(separator)}+|${escapeRegExp(separator)}+$`, 'g'), '');
+  slug = slug.replace(
+    new RegExp(`^${escapeRegExp(separator)}+|${escapeRegExp(separator)}+$`, 'g'),
+    ''
+  );
 
   return truncateAtWordBoundary(slug, separator, options.maxLength);
 }

@@ -54,7 +54,9 @@ describe('serialize/deserialize round-trip', () => {
   it('rejects missing or wrong-typed fields', () => {
     expect(slugGeneratorTool.deserialize({ ...validState, input: 5 }).success).toBe(false);
     expect(slugGeneratorTool.deserialize({ ...validState, separator: ',' }).success).toBe(false);
-    expect(slugGeneratorTool.deserialize({ ...validState, transliterate: 'yes' }).success).toBe(false);
+    expect(slugGeneratorTool.deserialize({ ...validState, transliterate: 'yes' }).success).toBe(
+      false
+    );
     expect(slugGeneratorTool.deserialize({ ...validState, maxLength: -1 }).success).toBe(false);
     expect(slugGeneratorTool.deserialize({ ...validState, maxLength: 'none' }).success).toBe(false);
     expect(slugGeneratorTool.deserialize({ ...validState, batchMode: 1 }).success).toBe(false);

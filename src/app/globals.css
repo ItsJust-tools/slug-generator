@@ -861,7 +861,9 @@ body {
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--foreground);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .slug-btn:hover:not(:disabled) {
@@ -911,7 +913,9 @@ body {
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--foreground);
-  transition: background-color 150ms ease, border-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 
 .slug-sample-btn:hover {

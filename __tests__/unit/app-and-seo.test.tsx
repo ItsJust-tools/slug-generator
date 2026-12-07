@@ -115,7 +115,9 @@ describe('app and seo', () => {
       error: 'Invalid data format: expected valid slug generator state',
     });
 
-    const serialized = slugGeneratorTool.serialize(valid.success ? valid.data : slugGeneratorTool.initialState);
+    const serialized = slugGeneratorTool.serialize(
+      valid.success ? valid.data : slugGeneratorTool.initialState
+    );
     expect(() => JSON.parse(serialized)).not.toThrow();
 
     const exporters = slugGeneratorTool.exporters ?? [];
@@ -132,37 +134,28 @@ describe('app and seo', () => {
     render(
       <>
         <ToolToolbar />
-        <ToolSidebar
-          state={{ ...slugGeneratorTool.initialState }}
+        <ToolSidebar state={{ ...slugGeneratorTool.initialState }} onChange={() => {}} />
+        <ToolCanvas
+          state={{ ...slugGeneratorTool.initialState, input: 'Hello World' }}
           onChange={() => {}}
         />
-        <ToolCanvas state={{ ...slugGeneratorTool.initialState, input: 'Hello World' }} onChange={() => {}} />
       </>
     );
 
     expect(screen.getByRole('link', { name: 'Open help page' })).toBeInTheDocument();
     expect(screen.getByTestId('slug-preview')).toHaveTextContent('hello-world');
     expect(screen.getByText('Separator')).toBeInTheDocument();
-    expect(
-      screen.getByRole('application', { name: 'Slug generator canvas' })
-    ).toBeInTheDocument();
+    expect(screen.getByRole('application', { name: 'Slug generator canvas' })).toBeInTheDocument();
   });
 
   it('updates the live slug preview as input changes', () => {
-    const { default: user } = require('@testing-library/user-event') as {
-      default: typeof import('@testing-library/user-event').default;
-    };
     // Fallback: re-render with different state via controlled component test
     let current = { ...slugGeneratorTool.initialState, input: 'one' };
-    const { rerender } = render(
-      <ToolCanvas state={current} onChange={(s) => (current = s)} />
-    );
+    const { rerender } = render(<ToolCanvas state={current} onChange={(s) => (current = s)} />);
     expect(screen.getByTestId('slug-preview')).toHaveTextContent('one');
 
     current = { ...current, input: 'one two' };
     rerender(<ToolCanvas state={current} onChange={(s) => (current = s)} />);
     expect(screen.getByTestId('slug-preview')).toHaveTextContent('one-two');
-
-    void user; // user-event imported for completeness; interactions covered in e2e
   });
 });
